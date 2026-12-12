@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --wd-bg: #12161d;
+  --wd-surface: #171c24;
+  --wd-surface-hi: #1c222c;
+  --wd-surface-lo: #12161d;
+  --wd-light: rgba(255, 255, 255, 0.045);
+  --wd-dark: rgba(0, 0, 0, 0.6);
+  --wd-accent: #7c8cf8;
+  --wd-accent-2: #5eead4;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--wd-bg);
+  background-image:
+    radial-gradient(900px 700px at 18% -10%, rgba(124, 140, 248, 0.08), transparent 60%),
+    radial-gradient(700px 600px at 95% 0%, rgba(94, 234, 212, 0.05), transparent 55%);
+  background-attachment: fixed;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #262d39;
+  border-radius: 9999px;
+  border: 2px solid var(--wd-bg);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333c4b;
+  background-clip: padding-box;
+}
+
+::selection {
+  background: rgba(124, 140, 248, 0.35);
+}
+
+/* ---------------------------------------------------------------- primitives */
+
+.wd-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  border-radius: 22px;
+  background: linear-gradient(145deg, var(--wd-surface-hi), var(--wd-surface-lo));
+  box-shadow:
+    9px 9px 22px rgba(0, 0, 0, 0.55),
+    -7px -7px 18px rgba(255, 255, 255, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.wd-card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.wd-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    12px 14px 30px rgba(0, 0, 0, 0.6),
+    -8px -8px 20px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* A pressed-in surface used for wells, inputs, list rows. */
+.wd-inset {
+  border: 1px solid rgba(255, 255, 255, 0.025);
+  background: linear-gradient(145deg, var(--wd-surface-lo), #161b22);
+  box-shadow:
+    inset 6px 6px 14px rgba(0, 0, 0, 0.55),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.028);
+}
+
+.wd-panel {
+  background: linear-gradient(180deg, #171c24, #131820);
+  box-shadow:
+    10px 0 30px rgba(0, 0, 0, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.wd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+.wd-btn:active {
+  transform: translateY(1px);
+}
+
+.wd-btn-primary {
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(145deg, #6d7cf6, #5866e0);
+  box-shadow:
+    6px 6px 14px rgba(0, 0, 0, 0.5),
+    -4px -4px 12px rgba(255, 255, 255, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.wd-btn-primary:hover {
+  filter: brightness(1.07);
+}
+.wd-btn-primary:active {
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.35),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.08);
+}
+
+.wd-btn-ghost {
+  color: #d7dee8;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(145deg, #1c222c, #151a21);
+  box-shadow:
+    6px 6px 14px rgba(0, 0, 0, 0.5),
+    -4px -4px 12px rgba(255, 255, 255, 0.03);
+}
+.wd-btn-ghost:hover {
+  background: linear-gradient(145deg, #1e2530, #171c24);
+}
+.wd-btn-ghost:active {
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.03);
+}
+
+.wd-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: linear-gradient(145deg, #12161d, #171c24);
+  padding: 0.7rem 0.9rem;
+  color: #e6ebf2;
+  outline: none;
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.55),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.wd-input::placeholder {
+  color: #5f6b7c;
+}
+.wd-input:focus {
+  border-color: rgba(124, 140, 248, 0.55);
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.55),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.025),
+    0 0 0 3px rgba(124, 140, 248, 0.13);
+}
+
+.wd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.35),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.025);
+}
+
+.wd-gradient-text {
+  background: linear-gradient(120deg, #aab6ff, #7de9df 55%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wd-grid-fade {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at 50% 0%, black, transparent 75%);
+  opacity: 0.5;
+}
+
+@keyframes wd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wd-rise {
+  animation: wd-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wd-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(94, 234, 212, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+  }
+}
+.wd-live {
+  animation: wd-pulse-ring 1.9s ease-out infinite;
+}
+
+@keyframes wd-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.wd-progress {
+  background-image: linear-gradient(90deg, #7c8cf8, #5eead4, #7c8cf8);
+  background-size: 200% 100%;
+  animation: wd-shimmer 1.7s linear infinite;
+  box-shadow: 0 0 10px rgba(124, 140, 248, 0.35);
+}
+
+/* Soft neumorphic toggle alignment helper used by Settings. */
+.wd-toggle {
+  box-shadow:
+    inset 2px 2px 6px rgba(0, 0, 0, 0.5),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.03);
+}

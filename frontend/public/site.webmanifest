@@ -1,0 +1,17 @@
+{
+  "name": "WiFiDrop",
+  "short_name": "WiFiDrop",
+  "description": "Send files directly, device to device, with no cloud storage.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1218",
+  "theme_color": "#12161d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

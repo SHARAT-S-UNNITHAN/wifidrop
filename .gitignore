@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# secrets / env
+.secrets/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# build output
+dist/
+dist-ssr/
+*.local
+.vercel/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/downloads/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

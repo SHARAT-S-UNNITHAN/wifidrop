@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="WiFiDrop — send anything, straight across. Direct device-to-device file transfer up to 10 GB, no cloud.">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d12"/>
+      <stop offset="0.5" stop-color="#0c1420"/>
+      <stop offset="1" stop-color="#08181c"/>
+    </linearGradient>
+    <linearGradient id="b-word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8eef8"/>
+      <stop offset="0.55" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="b-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="b-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121b27"/>
+      <stop offset="1" stop-color="#0b1118"/>
+    </linearGradient>
+    <radialGradient id="b-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <style>
+      .b-device { fill: url(#b-screen); stroke: #263244; stroke-width: 1.5; }
+      .b-label { fill: #93a2b8; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; }
+      .b-packet { animation: b-flow 3s linear infinite; }
+      .b-p2 { animation-delay: 1s; }
+      .b-p3 { animation-delay: 2s; }
+      .b-dash { stroke-dasharray: 9 13; animation: b-dash 1.4s linear infinite; }
+      .b-shield { animation: b-breathe 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .b-halo { animation: b-pulse 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .b-spark { animation: b-twinkle 3.6s ease-in-out infinite; }
+      @keyframes b-flow {
+        0% { transform: translateX(0); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateX(150px); opacity: 0; }
+      }
+      @keyframes b-dash { to { stroke-dashoffset: -44; } }
+      @keyframes b-breathe {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.07); opacity: 1; }
+      }
+      @keyframes b-pulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes b-twinkle {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 0.7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .b-packet, .b-dash, .b-shield, .b-halo, .b-spark { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#b-bg)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="27.5" fill="none" stroke="#1d2735"/>
+
+  <!-- ambient glows -->
+  <circle cx="960" cy="205" r="230" fill="url(#b-glow)" opacity="0.5"/>
+  <circle cx="740" cy="140" r="170" fill="url(#b-glow2)" opacity="0.45"/>
+  <circle cx="120" cy="360" r="150" fill="url(#b-glow2)" opacity="0.18"/>
+
+  <!-- faint grid dots -->
+  <g fill="#1b2637" opacity="0.55">
+    <circle cx="60" cy="60" r="1.4"/><circle cx="120" cy="60" r="1.4"/><circle cx="180" cy="60" r="1.4"/>
+    <circle cx="60" cy="120" r="1.4"/><circle cx="120" cy="120" r="1.4"/><circle cx="180" cy="120" r="1.4"/>
+    <circle cx="1080" cy="60" r="1.4"/><circle cx="1140" cy="60" r="1.4"/>
+    <circle cx="1080" cy="120" r="1.4"/><circle cx="1140" cy="120" r="1.4"/>
+  </g>
+  <g fill="#67e8f9" class="b-spark">
+    <circle cx="560" cy="70" r="2"/><circle cx="1130" cy="330" r="2"/><circle cx="640" cy="350" r="1.6"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="70" y="96" fill="#5f6f86" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="5">PREMIUM P2P FILE SHARING</text>
+  <text x="66" y="180" fill="url(#b-word)" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="-1.5">WiFiDrop</text>
+  <text x="72" y="226" fill="#dbe3ee" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="500">Send anything. Straight across.</text>
+  <text x="72" y="258" fill="#7f8ea3" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Up to 10 GB · Direct device-to-device · No cloud storage</text>
+
+  <!-- pill chips -->
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">
+    <rect x="72" y="288" width="132" height="30" rx="15" fill="#101c26" stroke="#1f3a44"/>
+    <circle cx="90" cy="303" r="3.5" fill="#22d3ee"/>
+    <text x="102" y="307" fill="#a7d9e6">WebRTC direct</text>
+
+    <rect x="214" y="288" width="150" height="30" rx="15" fill="#101c26" stroke="#2b3157"/>
+    <circle cx="232" cy="303" r="3.5" fill="#818cf8"/>
+    <text x="244" y="307" fill="#c7cdf7">SHA-256 verified</text>
+
+    <rect x="374" y="288" width="118" height="30" rx="15" fill="#101c26" stroke="#1f3a44"/>
+    <circle cx="392" cy="303" r="3.5" fill="#5eead4"/>
+    <text x="404" y="307" fill="#a7e8dd">No accounts</text>
+  </g>
+
+  <!-- phone -->
+  <g>
+    <rect x="700" y="86" width="126" height="238" rx="28" class="b-device"/>
+    <rect x="714" y="108" width="98" height="188" rx="14" fill="#091018" stroke="#1d2a3a"/>
+    <rect x="748" y="94" width="30" height="5" rx="2.5" fill="#2b3a4e"/>
+    <rect x="724" y="124" width="78" height="40" rx="9" fill="#10202b" stroke="#1f3a44"/>
+    <circle cx="741" cy="144" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M737 144 l4 4 l7 -9" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="756" y="136" width="34" height="4" rx="2" fill="#2b4356"/>
+    <rect x="756" y="146" width="22" height="3.5" rx="1.75" fill="#223647"/>
+    <rect x="724" y="174" width="78" height="26" rx="8" fill="#0f1923" stroke="#1c2b3a"/>
+    <rect x="724" y="208" width="78" height="26" rx="8" fill="#0f1923" stroke="#1c2b3a"/>
+    <circle cx="738" cy="187" r="4.5" fill="#818cf8"/>
+    <circle cx="738" cy="221" r="4.5" fill="#22d3ee"/>
+    <rect x="750" y="184" width="38" height="3.5" rx="1.75" fill="#2b3a4e"/>
+    <rect x="750" y="218" width="26" height="3.5" rx="1.75" fill="#2b3a4e"/>
+    <rect x="724" y="242" width="78" height="42" rx="8" fill="#0d161f" stroke="#1c2b3a"/>
+    <rect x="734" y="252" width="46" height="4" rx="2" fill="#274056"/>
+    <rect x="734" y="263" width="58" height="3.5" rx="1.75" fill="#1f3345"/>
+    <rect x="734" y="273" width="34" height="3.5" rx="1.75" fill="#1f3345"/>
+    <rect x="744" y="308" width="38" height="5" rx="2.5" fill="#1b2736"/>
+    <text x="763" y="360" text-anchor="middle" class="b-label">Phone</text>
+  </g>
+
+  <!-- laptop -->
+  <g>
+    <rect x="988" y="120" width="172" height="118" rx="12" class="b-device"/>
+    <rect x="1000" y="132" width="148" height="94" rx="7" fill="#091018" stroke="#1d2a3a"/>
+    <rect x="1012" y="146" width="70" height="7" rx="3.5" fill="#22364a"/>
+    <rect x="1012" y="162" width="124" height="34" rx="8" fill="#0f1c26" stroke="#1e3542"/>
+    <circle cx="1032" cy="179" r="9" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M1028 179 l4 4 l6 -8" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1048" y="171" width="74" height="4" rx="2" fill="#2b4356"/>
+    <rect x="1048" y="181" width="52" height="3.5" rx="1.75" fill="#223647"/>
+    <rect x="1012" y="204" width="60" height="6" rx="3" fill="#16222f"/>
+    <path d="M974 238 h200 l14 18 h-228 z" fill="#101a24" stroke="#263244"/>
+    <rect x="1054" y="245" width="40" height="5" rx="2.5" fill="#1b2736"/>
+    <text x="1074" y="360" text-anchor="middle" class="b-label">Computer</text>
+  </g>
+
+  <!-- beam -->
+  <line x1="826" y1="205" x2="988" y2="205" stroke="#2b3f57" stroke-width="8" opacity="0.22"/>
+  <line x1="826" y1="205" x2="988" y2="205" stroke="url(#b-beam)" stroke-width="2.5" class="b-dash" stroke-linecap="round"/>
+
+  <!-- packets -->
+  <g style="transform-box: view-box;">
+    <g class="b-packet">
+      <rect x="830" y="190" width="28" height="28" rx="7" fill="#0e1a24" stroke="#22d3ee" stroke-opacity="0.65"/>
+      <path d="M839 197 h8 l5 5 v10 h-13 z" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g class="b-packet b-p2">
+      <rect x="830" y="190" width="28" height="28" rx="7" fill="#0e1a24" stroke="#818cf8" stroke-opacity="0.65"/>
+      <path d="M839 197 h8 l5 5 v10 h-13 z" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g class="b-packet b-p3">
+      <rect x="830" y="190" width="28" height="28" rx="7" fill="#0e1a24" stroke="#22d3ee" stroke-opacity="0.65"/>
+      <path d="M839 197 h8 l5 5 v10 h-13 z" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- shield -->
+  <g>
+    <circle cx="907" cy="205" r="34" fill="url(#b-glow)" class="b-halo"/>
+    <g class="b-shield">
+      <path d="M907 174 l23 9 v17 c0 15 -10 25 -23 30 c-13 -5 -23 -15 -23 -30 v-17 z" fill="#0d2028" stroke="#2dd4bf" stroke-width="1.8"/>
+      <rect x="899" y="198" width="16" height="13" rx="3" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+      <path d="M902 198 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+    </g>
+  </g>
+
+  <!-- footer note -->
+  <text x="1130" y="390" text-anchor="end" fill="#4b5a6e" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">wifidrop-opal.vercel.app</text>
+</svg>
