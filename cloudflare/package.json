@@ -1,0 +1,17 @@
+{
+  "name": "wifidrop-hub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare Worker + Durable Object signalling hub for WiFiDrop",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^3.101.0"
+  }
+}

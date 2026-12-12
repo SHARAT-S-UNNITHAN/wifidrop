@@ -34,7 +34,7 @@ export function backendWs(path: string): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`
 }
 
-/** Short label for the Settings screen, e.g. "wifidrop-hub.x.workers.dev". */
+/** Short label for the Settings screen (the pairing endpoint host). */
 export function backendLabel(): string {
   try {
     return new URL(backendBase).host

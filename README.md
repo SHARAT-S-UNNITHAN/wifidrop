@@ -73,6 +73,10 @@ It also looks good doing it. Most utilities treat design as an afterthought; WiF
   <img src="docs/assets/how-it-works.svg" alt="Animated diagram: pair two devices with a short code, open a direct encrypted link, and verify the transfer with SHA-256." width="100%" />
 </p>
 
+<p align="center">
+  <sub>🎬 <a href="docs/assets/how-it-works.mp4"><strong>Watch the 4-second MP4 version</strong></a> · 1200×480</sub>
+</p>
+
 1. **Pair.** Both devices open WiFiDrop. Show a 6-digit code or QR on one, confirm it on the other.
 2. **Connect.** The browsers negotiate a direct, encrypted peer-to-peer data channel.
 3. **Stream.** The file is sent in 256 KB chunks with backpressure — straight from disk to disk.
@@ -156,6 +160,8 @@ WiFiDrop is designed so that **the files are never the product.**
 | Integrity | Incremental SHA-256 on both sender and receiver |
 | Files | File System Access API for true disk-to-disk streaming |
 | Pairing | 6-digit codes · in-site QR scanning (jsQR) · QR generation |
+| Pairing service | WebSockets · room isolation · presence (serverless + local implementations included) |
+| Local service | Python · FastAPI · WebSockets |
 | Icons | Lucide |
 
 ### Browser support
@@ -169,16 +175,60 @@ WiFiDrop is designed so that **the files are never the product.**
 
 ---
 
-## Run the interface locally
+## Self-host it
+
+WiFiDrop ships as two pieces: the React client and a small pairing service. File bytes always travel directly between devices — the service only handles presence, rooms and pairing, so it never needs to store files.
+
+### Option A — local network (fastest)
+
+Requires Python 3.10+ and Node 20+.
 
 ```bash
 git clone https://github.com/SHARAT-S-UNNITHAN/wifidrop.git
+cd wifidrop
+python -m pip install -r backend/requirements.txt
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+In a second terminal:
+
+```bash
 cd wifidrop/frontend
 npm install
 npm run dev
 ```
 
-Then open the local URL Vite prints. The hosted app at [wifidrop-opal.vercel.app](https://wifidrop-opal.vercel.app) is the easiest way to use WiFiDrop for real transfers.
+Open the URL Vite prints (`http://<your-LAN-IP>:5173`) on both devices. Leave `VITE_BACKEND_URL` empty for local mode.
+
+### Option B — hosted pairing service
+
+The `cloudflare/` folder contains an optional serverless WebSocket service for pairing across networks.
+
+```bash
+cd cloudflare
+npm install
+npx wrangler deploy
+```
+
+Build the frontend against **your own** deployment:
+
+```bash
+cd frontend
+VITE_BACKEND_URL=https://your-pairing-service.example npm run build
+```
+
+On PowerShell:
+
+```powershell
+cd frontend
+$env:VITE_BACKEND_URL="https://your-pairing-service.example"
+npm run build
+```
+
+Finally, set `ALLOWED_ORIGINS` in `cloudflare/wrangler.toml` to your frontend origin. No credentials ship with this repo — configure your own secrets with `npx wrangler secret put <NAME>` (the required names are listed in `cloudflare/src/index.ts`).
+
+> The public demo is just one deployment. Self-host it on your own hardware or account and nothing changes for your users.
 
 ---
 

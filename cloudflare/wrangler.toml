@@ -1,0 +1,25 @@
+name = "wifidrop-hub"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+# One Durable Object per room. The Worker forwards /ws?room=<code> to it.
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+# Single global Durable Object holding aggregate stats, recent per-connection
+# metadata (IP/country/city/UA, 24h retention) and admin credentials.
+[[durable_objects.bindings]]
+name = "STATS"
+class_name = "GlobalStats"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["GlobalStats"]
+
+[vars]
+ALLOWED_ORIGINS = "https://wifidrop-opal.vercel.app,http://localhost:5173"
