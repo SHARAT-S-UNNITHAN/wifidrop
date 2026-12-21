@@ -250,3 +250,8 @@ The result is a utility that feels calm under pressure — even when it's moving
 <p align="center">
   <sub>WiFiDrop · v1.0 · Made for the joy of sending something to someone, instantly.</sub>
 </p>
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Sharat S Unnithan.
